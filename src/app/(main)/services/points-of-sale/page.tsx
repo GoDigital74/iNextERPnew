@@ -60,13 +60,13 @@ export const metadata: Metadata = {
   description:
     "Lightning-fast retail POS software for multi-store billing, dynamic UPI QR counters, WhatsApp e-invoicing, weighing scale sync, and hybrid offline billing.",
   alternates: {
-    canonical: "https://www.inexterp.com/services/points-of-sale",
+    canonical: "https://www.inexterpsolutions.com/services/points-of-sale",
   },
   openGraph: {
     title: "Retail POS Software with 3-Sec Billing & Offline Mode | iNextERP",
     description:
       "Lightning-fast retail POS software for multi-store billing, dynamic UPI QR counters, WhatsApp e-invoicing, weighing scale sync, and hybrid offline billing.",
-    url: "https://www.inexterp.com/services/points-of-sale",
+    url: "https://www.inexterpsolutions.com/services/points-of-sale",
     type: "website",
     images: [
       {

@@ -59,13 +59,13 @@ export const metadata: Metadata = {
   description:
     "Streamline shop floor operations with iNextERP Manufacturing ERP. Multi-level BOM, MRP material planning, job work subcontracting, machine downtime alerts, and batch yield traceability.",
   alternates: {
-    canonical: "https://www.inexterp.com/services/manufacturing",
+    canonical: "https://www.inexterpsolutions.com/services/manufacturing",
   },
   openGraph: {
     title: "Discrete & Process Manufacturing ERP Software with Multi-Level BOM | iNextERP",
     description:
       "Streamline shop floor operations with iNextERP Manufacturing ERP. Multi-level BOM, MRP material planning, job work subcontracting, machine downtime alerts, and batch yield traceability.",
-    url: "https://www.inexterp.com/services/manufacturing",
+    url: "https://www.inexterpsolutions.com/services/manufacturing",
     type: "website",
     images: [{ url: "/products/Manufacturing 1.webp", width: 1200, height: 630, alt: "iNextERP manufacturing software" }],
   },

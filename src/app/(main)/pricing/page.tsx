@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description:
     "Transparent, per-user pricing for iNextERP. Choose a bundled plan or pay per module — Finance, Inventory, POS, Manufacturing, CRM & HRM.",
   alternates: {
-    canonical: "https://www.inexterp.com/pricing",
+    canonical: "https://www.inexterpsolutions.com/pricing",
   },
   openGraph: {
     title: "Pricing — iNextERP | Simple, Transparent ERP Pricing",
     description:
       "Transparent, per-user pricing for iNextERP. Choose a bundled plan or pay per module.",
-    url: "https://www.inexterp.com/pricing",
+    url: "https://www.inexterpsolutions.com/pricing",
     type: "website",
     images: [
       {

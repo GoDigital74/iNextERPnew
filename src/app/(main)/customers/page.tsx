@@ -25,13 +25,13 @@ export const metadata: Metadata = {
   description:
     "See the retail, wholesale, distribution and manufacturing brands running their business on iNextERP — and why they trust us to power daily operations.",
   alternates: {
-    canonical: "https://www.inexterp.com/customers",
+    canonical: "https://www.inexterpsolutions.com/customers",
   },
   openGraph: {
     title: "Our Customers | iNextERP",
     description:
       "See the retail, wholesale, distribution and manufacturing brands running their business on iNextERP — and why they trust us to power daily operations.",
-    url: "https://www.inexterp.com/customers",
+    url: "https://www.inexterpsolutions.com/customers",
     type: "website",
   },
 };

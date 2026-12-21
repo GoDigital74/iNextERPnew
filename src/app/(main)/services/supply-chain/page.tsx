@@ -59,12 +59,12 @@ export const metadata: Metadata = {
   title: "Supply Chain Management Software for Procurement & Logistics | iNextERP",
   description: "Get end-to-end visibility from purchase order to final delivery. Cut lead times, control vendor costs, and track every shipment in real time with iNextERP. Book a free demo.",
   alternates: {
-    canonical: "https://www.inexterp.com/services/supply-chain",
+    canonical: "https://www.inexterpsolutions.com/services/supply-chain",
   },
   openGraph: {
     title: "Supply Chain Management Software for Procurement & Logistics | iNextERP",
     description: "Get end-to-end visibility from purchase order to final delivery. Cut lead times, control vendor costs, and track every shipment in real time with iNextERP.",
-    url: "https://www.inexterp.com/services/supply-chain",
+    url: "https://www.inexterpsolutions.com/services/supply-chain",
     type: "website",
     images: [{ url: "/products/Inventory 1.webp", width: 1200, height: 630, alt: "iNextERP supply chain management dashboard" }],
   },

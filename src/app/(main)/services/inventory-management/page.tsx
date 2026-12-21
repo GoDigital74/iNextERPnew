@@ -59,12 +59,12 @@ export const metadata: Metadata = {
   title: "Multi-Location Inventory Software with Sub-Second Stock Sync | iNextERP",
   description: "Stop profit leakages, eliminate dead stock, and automate batch/expiry tracking across all warehouses and retail outlets with 99.6% accuracy. Book a free demo.",
   alternates: {
-    canonical: "https://www.inexterp.com/services/inventory-management",
+    canonical: "https://www.inexterpsolutions.com/services/inventory-management",
   },
   openGraph: {
     title: "Multi-Location Inventory Software with Sub-Second Stock Sync | iNextERP",
     description: "Stop profit leakages, eliminate dead stock, and automate batch/expiry tracking across all warehouses and retail outlets with 99.6% accuracy.",
-    url: "https://www.inexterp.com/services/inventory-management",
+    url: "https://www.inexterpsolutions.com/services/inventory-management",
     type: "website",
     images: [{ url: "/products/Inventory 1.webp", width: 1200, height: 630, alt: "iNextERP inventory management dashboard" }],
   },

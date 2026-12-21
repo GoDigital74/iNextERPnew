@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/studio", "/studio/"],
     },
-    sitemap: "https://www.inexterp.com/sitemap.xml",
+    sitemap: "https://www.inexterpsolutions.com/sitemap.xml",
   };
 }

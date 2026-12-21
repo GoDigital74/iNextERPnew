@@ -60,13 +60,13 @@ export const metadata: Metadata = {
   description:
     "Capture leads from Facebook, Google Ads, IndiaMART, and website forms into iNextERP CRM. Features automated WhatsApp messaging, deal pipeline tracking, sales forecasting, and mobile CRM.",
   alternates: {
-    canonical: "https://www.inexterp.com/services/crm",
+    canonical: "https://www.inexterpsolutions.com/services/crm",
   },
   openGraph: {
     title: "CRM Software India | Sales & Lead Management | iNextERP",
     description:
       "Track leads, manage customer relationships, and close more deals with iNextERP's CRM software, built for growing Indian businesses.",
-    url: "https://www.inexterp.com/services/crm",
+    url: "https://www.inexterpsolutions.com/services/crm",
     type: "website",
     images: [{ url: "/products/CRM 1 iNext.webp", width: 1200, height: 630, alt: "iNextERP CRM software" }],
   },

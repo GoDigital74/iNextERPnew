@@ -18,10 +18,12 @@ const urbanist = Urbanist({
   display: "swap",
 });
 
-const SITE_URL = "https://www.inexterp.com";
+const SITE_URL = "https://www.inexterpsolutions.com";
 const DEFAULT_OG_IMAGE = "/dashboard/inext hero.png";
 
 export const metadata: Metadata = {
+  alternates: {canonical: "./"},
+  verification: {google: process.env.GOOGLE_SITE_VERIFICATION},
   metadataBase: new URL(SITE_URL),
   title: {
     default: "iNextERP - Complete ERP, POS & Business Management Software",

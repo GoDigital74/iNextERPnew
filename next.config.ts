@@ -62,6 +62,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/:path*",
+        has: [{type: "host", value: "(?:www[.])?inexterpsolutions[.]in"}],
+        headers: [{key: "X-Robots-Tag", value: "noindex, follow"}],
+      },
+      {
         source: "/studio/:path*",
         headers: securityHeaders,
       },
