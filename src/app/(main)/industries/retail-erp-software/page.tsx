@@ -30,13 +30,13 @@ export const metadata: Metadata = {
   description:
     "ERP & POS software for grocery, supermarket, bakery & multi-brand Retail industry. Offline billing, multi-store sync, GST-ready. Book a free demo.",
   alternates: {
-    canonical: "https://www.inexterp.com/industries/retail-erp-software",
+    canonical: "https://www.inexterpsolutions.com/industries/retail-erp-software",
   },
   openGraph: {
     title: "Retail Store ERP & POS Software India | iNextERP",
     description:
       "ERP & POS software for grocery, supermarket, bakery & multi-brand Retail industry. Offline billing, multi-store sync, GST-ready.",
-    url: "https://www.inexterp.com/industries/retail-erp-software",
+    url: "https://www.inexterpsolutions.com/industries/retail-erp-software",
     type: "website",
     images: [
       {

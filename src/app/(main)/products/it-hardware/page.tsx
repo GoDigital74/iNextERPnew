@@ -44,13 +44,13 @@ export const metadata: Metadata = {
   description:
     "Ensure zero billing delays with iNextERP certified hardware specs. Check compatible thermal printers, 1D/2D barcode scanners, electronic weighing scales, and touchscreen POS terminals.",
   alternates: {
-    canonical: "https://www.inexterp.com/products/it-hardware",
+    canonical: "https://www.inexterpsolutions.com/products/it-hardware",
   },
   openGraph: {
     title: "Tested & Compatible Hardware for iNextERP | Printers, Scanners & Terminals",
     description:
       "Ensure zero billing delays with iNextERP certified hardware specs. Check compatible thermal printers, 1D/2D barcode scanners, electronic weighing scales, and touchscreen POS terminals.",
-    url: "https://www.inexterp.com/products/it-hardware",
+    url: "https://www.inexterpsolutions.com/products/it-hardware",
     type: "website",
     images: [
       {

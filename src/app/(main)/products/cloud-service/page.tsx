@@ -60,13 +60,13 @@ export const metadata: Metadata = {
   description:
     "Secure, scalable cloud infrastructure built to power your iNextERP instance. 99.99% uptime SLA, 24/7 support. Talk to our cloud experts.",
   alternates: {
-    canonical: "https://www.inexterp.com/products/cloud-service",
+    canonical: "https://www.inexterpsolutions.com/products/cloud-service",
   },
   openGraph: {
     title: "Enterprise Cloud Hosting for Your ERP | iNextERP Cloud",
     description:
       "Secure, scalable cloud infrastructure built to power your iNextERP instance. 99.99% uptime SLA, 24/7 support.",
-    url: "https://www.inexterp.com/products/cloud-service",
+    url: "https://www.inexterpsolutions.com/products/cloud-service",
     type: "website",
     images: [{ url: "/dashboard/inext hero.png", width: 1200, height: 630, alt: "iNextERP Cloud hosting infrastructure" }],
   },

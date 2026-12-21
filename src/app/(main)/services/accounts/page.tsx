@@ -59,13 +59,13 @@ export const metadata: Metadata = {
   description:
     "Automate financial accounting with iNextERP. Features automated GST (GSTR-1, 3B, 9), direct E-Invoicing & E-Way bills, multi-company books, bank reconciliation, and seamless Tally integration.",
   alternates: {
-    canonical: "https://www.inexterp.com/services/accounts",
+    canonical: "https://www.inexterpsolutions.com/services/accounts",
   },
   openGraph: {
     title: "GST Accounting Software with Automated GSTR Filing & Tally Sync | iNextERP",
     description:
       "Automate financial accounting with iNextERP. Features automated GST (GSTR-1, 3B, 9), direct E-Invoicing & E-Way bills, multi-company books, bank reconciliation, and seamless Tally integration.",
-    url: "https://www.inexterp.com/services/accounts",
+    url: "https://www.inexterpsolutions.com/services/accounts",
     type: "website",
     images: [{ url: "/products/accounting 1.webp", width: 1200, height: 630, alt: "iNextERP accounting software" }],
   },

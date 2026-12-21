@@ -59,6 +59,9 @@ export const postType = defineType({
       type: 'datetime',
     }),
     defineField({
+      name: 'seoTitle', title: 'SEO title (optional)', type: 'string',
+    }),
+    defineField({
       name: 'excerpt',
       title: 'Excerpt',
       type: 'text',

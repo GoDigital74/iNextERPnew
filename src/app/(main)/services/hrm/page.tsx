@@ -60,14 +60,14 @@ export const metadata: Metadata = {
   description:
     "Automate HR operations with iNextERP HRMS. Features geo-fenced mobile attendance, biometric sync, 1-click automated payroll, PF/ESI/PT compliance, Form 16, and Employee Self-Service (ESS).",
   alternates: {
-    canonical: "https://www.inexterp.com/services/hrm",
+    canonical: "https://www.inexterpsolutions.com/services/hrm",
   },
   openGraph: {
     title:
       "HR & Payroll Software India with Biometric, Geo-Fence & Statutory Compliance | iNextERP",
     description:
       "Automate HR operations with iNextERP HRMS. Features geo-fenced mobile attendance, biometric sync, 1-click automated payroll, PF/ESI/PT compliance, Form 16, and Employee Self-Service (ESS).",
-    url: "https://www.inexterp.com/services/hrm",
+    url: "https://www.inexterpsolutions.com/services/hrm",
     type: "website",
     images: [{ url: "/products/HRM iNext 1.webp", width: 1200, height: 630, alt: "iNextERP HRM software" }],
   },

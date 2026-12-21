@@ -6,13 +6,13 @@ export const metadata: Metadata = {
   description:
     "Partner with iNextERP to bring connected retail, ERP, POS, and inventory solutions to more growing businesses.",
   alternates: {
-    canonical: "https://www.inexterp.com/partnership",
+    canonical: "https://www.inexterpsolutions.com/partnership",
   },
   openGraph: {
     title: "Partnership | Grow With iNextERP",
     description:
       "Join the iNextERP partner network and create new opportunities together.",
-    url: "https://www.inexterp.com/partnership",
+    url: "https://www.inexterpsolutions.com/partnership",
     type: "website",
     images: [
       {

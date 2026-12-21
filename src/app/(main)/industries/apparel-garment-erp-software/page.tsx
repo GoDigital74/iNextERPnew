@@ -22,12 +22,12 @@ export const metadata: Metadata = {
   title: "Apparel & Garment ERP Software | Size-Color Matrix, POS & Shopify Sync | iNextERP",
   description: "Streamline fashion retail with iNextERP Apparel ERP. Features size-color variant matrix, omnichannel Shopify sync, style performance trends, and fast POS billing.",
   alternates: {
-    canonical: "https://www.inexterp.com/industries/apparel-garment-erp-software",
+    canonical: "https://www.inexterpsolutions.com/industries/apparel-garment-erp-software",
   },
   openGraph: {
     title: "Apparel & Garment ERP Software | Size-Color Matrix, POS & Shopify Sync | iNextERP",
     description: "Streamline fashion retail with iNextERP Apparel ERP. Features size-color variant matrix, omnichannel Shopify sync, style performance trends, and fast POS billing.",
-    url: "https://www.inexterp.com/industries/apparel-garment-erp-software",
+    url: "https://www.inexterpsolutions.com/industries/apparel-garment-erp-software",
     type: "website",
     images: [{ url: "/industries/garment iNext 1.webp", width: 1200, height: 630, alt: "iNextERP for fashion and apparel retail" }],
   },

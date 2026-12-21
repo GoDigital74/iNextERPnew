@@ -65,12 +65,12 @@ const softwareSchema = {
   "offers": {
     "@type": "Offer",
     "priceCurrency": "INR",
-    "url": "https://www.inexterp.com/pricing"
+    "url": "https://www.inexterpsolutions.com/pricing"
   },
   "provider": {
     "@type": "Organization",
     "name": "iNextERP Solutions Pvt. Ltd.",
-    "url": "https://www.inexterp.com"
+    "url": "https://www.inexterpsolutions.com"
   }
 };
 
@@ -79,13 +79,13 @@ export const metadata: Metadata = {
   title: "500+ ERP Integrations | Tally, Shopify, GST Portal & WhatsApp API | iNextERP",
   description: "Connect iNextERP with Shopify, WooCommerce, Tally Prime, Razorpay, WhatsApp API, and GSTN. Bi-directional sub-second sync with zero data loss.",
   alternates: {
-    canonical: "https://www.inexterp.com/services/erp-integrations",
+    canonical: "https://www.inexterpsolutions.com/services/erp-integrations",
   },
   openGraph: {
     title: "500+ ERP Integrations | Tally, Shopify, GST Portal & WhatsApp API | iNextERP",
     description: "Connect iNextERP with Shopify, WooCommerce, Tally Prime, Razorpay, WhatsApp API, and GSTN. Bi-directional sub-second sync with zero data loss.",
     type: "website",
-    url: "https://www.inexterp.com/services/erp-integrations",
+    url: "https://www.inexterpsolutions.com/services/erp-integrations",
     images: [
       {
         url: "/dashboard/inext hero.png",

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { PortableTextComponents } from "@portabletext/react";
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { urlFor } from "@/sanity/lib/image";
 
 export const postBodyComponents: PortableTextComponents = {
@@ -42,11 +42,13 @@ export const postBodyComponents: PortableTextComponents = {
     ),
   },
   list: {
+    number: ({children}) => <ol className="mb-6 list-decimal space-y-3 pl-7 text-[17px] leading-relaxed text-ink-600 marker:font-bold marker:text-brand-600">{children}</ol>,
     bullet: ({ children }) => (
       <ul className="mb-6 flex flex-col gap-3">{children}</ul>
     ),
   },
   listItem: {
+    number: ({children}) => <li className="list-item pl-1">{children}</li>,
     bullet: ({ children }) => (
       <li className="flex gap-3 text-[17px] leading-relaxed text-ink-600">
         <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
@@ -75,6 +77,23 @@ export const postBodyComponents: PortableTextComponents = {
     },
   },
   types: {
+    comparisonTable: ({value}) => {
+      const lines = String(value.data || "").trim().split(/\r?\n/)
+      const delimiter = lines[0].includes("\t") ? "\t" : "|"
+      const rows: (string | import("@portabletext/types").PortableTextBlock)[][] =
+        value.rows ?? lines.map(line => line.split(delimiter))
+      const renderCell = (cell: typeof rows[number][number]) => typeof cell === "string" ? cell :
+        <PortableText value={[cell]} components={{marks: postBodyComponents.marks}} />
+      return <div tabIndex={0} role="region" aria-label="Comparison table" className="my-8 max-w-full overflow-x-auto rounded-xl border border-slate-200">
+        <table className="w-full border-collapse text-left text-base">
+          <thead className="bg-brand-600 text-white"><tr>{rows[0]?.map((cell,i) =>
+            <th key={i} scope="col" className="min-w-36 border border-slate-200 p-3">{renderCell(cell)}</th>)}</tr></thead>
+          <tbody>{rows.slice(1).map((row,r) => <tr key={r} className="even:bg-slate-50">
+            {row.map((cell,c) => <td key={c} className="border border-slate-200 p-3 align-top first:font-semibold">{renderCell(cell)}</td>)}
+          </tr>)}</tbody>
+        </table>
+      </div>
+    },
     image: ({ value }) => {
       if (!value?.asset) return null;
       return (
@@ -84,7 +103,7 @@ export const postBodyComponents: PortableTextComponents = {
             alt={value.alt || ""}
             width={1400}
             height={800}
-            className="h-auto w-full object-cover"
+            className="h-auto w-full object-contain"
             sizes="(min-width: 1024px) 720px, 100vw"
           />
         </span>

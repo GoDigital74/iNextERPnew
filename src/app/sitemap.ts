@@ -1,10 +1,14 @@
 import type { MetadataRoute } from "next";
 import { client } from "@/sanity/lib/client";
 
-const SITE_URL = "https://www.inexterpsolutions.com/";
+const SITE_URL = "https://www.inexterpsolutions.com";
+export const revalidate = 300;
 
 const STATIC_ROUTES = [
-  "",
+  "/",
+  "/customers",
+  "/partnership",
+  "/services/supply-chain",
   "/about",
   "/blog",
   "/careers",
@@ -37,22 +41,19 @@ const SLUGS_QUERY = `{
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${SITE_URL}${route}`,
-    lastModified: new Date(),
   }));
 
   try {
-    const { posts, jobs } = await client.fetch<{ posts: string[]; jobs: string[] }>(
+    const { posts, jobs } = await client.withConfig({useCdn: false}).fetch<{ posts: string[]; jobs: string[] }>(
       SLUGS_QUERY
     );
 
     const dynamicEntries: MetadataRoute.Sitemap = [
       ...(posts ?? []).map((slug) => ({
-        url: `${SITE_URL}/blog/${slug}`,
-        lastModified: new Date(),
+        url: `${SITE_URL}/blog/${slug.replace(/^\/+|\/+$/g, "")}`,
       })),
       ...(jobs ?? []).map((slug) => ({
-        url: `${SITE_URL}/careers/${slug}`,
-        lastModified: new Date(),
+        url: `${SITE_URL}/careers/${slug.replace(/^\/+|\/+$/g, "")}`,
       })),
     ];
 

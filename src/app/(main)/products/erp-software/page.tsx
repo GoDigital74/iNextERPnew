@@ -72,7 +72,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Complete Cloud ERP Software for Retail, Wholesale & Manufacturing | iNextERP",
     description: "Streamline your entire business with iNextERP. All-in-one cloud ERP for multi-store retail, inventory tracking, GST accounting, CRM, and supply chain automation.",
-    url: "https://www.inexterp.com/products/erp-software",
+    url: "https://www.inexterpsolutions.com/products/erp-software",
     type: "website",
     images: [{ url: "/dashboard/inext hero.png", width: 1200, height: 630, alt: "iNextERP dashboard across devices" }],
   },

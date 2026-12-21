@@ -39,12 +39,12 @@ export async function generateMetadata({
     title: `${job.title} | Careers at iNextERP`,
     description,
     alternates: {
-      canonical: `https://www.inexterp.com/careers/${slug}`,
+      canonical: `https://www.inexterpsolutions.com/careers/${slug}`,
     },
     openGraph: {
       title: `${job.title} | Careers at iNextERP`,
       description,
-      url: `https://www.inexterp.com/careers/${slug}`,
+      url: `https://www.inexterpsolutions.com/careers/${slug}`,
       type: "website",
       images: [{ url: "/office.webp", width: 1200, height: 630, alt: job.title }],
     },

@@ -1,3 +1,4 @@
+import { formatBody, plain } from "./formatBody";
 import { cache } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,6 +29,7 @@ const POST_QUERY = `*[_type == "post" && slug.current == $slug][0] {
   category,
   publishedAt,
   readTime,
+  seoTitle,
   excerpt,
   body
 }`;
@@ -49,21 +51,23 @@ export async function generateMetadata({
   if (!post) return {};
 
   const description =
-    post.excerpt || "Read the latest insights from the iNextERP team.";
+    post.excerpt?.trim() || post.body?.map(plain).find((text: string) => text.length > 60)?.slice(0, 158) || post.title;
   const image = post.mainImage
-    ? urlFor(post.mainImage).width(1200).height(630).url()
+    ? urlFor(post.mainImage).width(1200).height(630).fit("fill").bg("ffffff").url()
     : "/dashboard/inext hero.png";
 
   return {
-    title: `${post.title} | iNextERP Blog`,
+    title: post.seoTitle?.trim() || post.title,
+    authors: post.author ? [{name: post.author}] : undefined,
+    publisher: "iNextERP",
     description,
     alternates: {
-      canonical: `https://www.inexterp.com/blog/${slug}`,
+      canonical: `https://www.inexterpsolutions.com/blog/${slug}`,
     },
     openGraph: {
       title: post.title,
       description,
-      url: `https://www.inexterp.com/blog/${slug}`,
+      url: `https://www.inexterpsolutions.com/blog/${slug}`,
       type: "article",
       images: [{ url: image, width: 1200, height: 630, alt: post.title }],
     },
@@ -158,7 +162,7 @@ export default async function BlogPostPage({
                   alt={post.mainImage?.alt || post.title}
                   fill
                   sizes="(min-width: 1024px) 560px, 100vw"
-                  className="object-cover"
+                  className="object-contain"
                   priority
                 />
               </div>
@@ -201,7 +205,7 @@ export default async function BlogPostPage({
             )}
 
             {post.body ? (
-              <PortableText value={post.body} components={postBodyComponents} />
+              <PortableText value={formatBody(slug, post.body ?? [])} components={postBodyComponents} />
             ) : (
               <p className="italic text-ink-400">No content added yet.</p>
             )}

@@ -21,13 +21,13 @@ export const metadata: Metadata = {
   description:
     "Insights on retail, inventory, accounting, and running a smarter business — from the iNextERP team.",
   alternates: {
-    canonical: "https://www.inexterp.com/blog",
+    canonical: "https://www.inexterpsolutions.com/blog",
   },
   openGraph: {
     title: "Blog | iNextERP",
     description:
       "Insights on retail, inventory, accounting, and running a smarter business — from the iNextERP team.",
-    url: "https://www.inexterp.com/blog",
+    url: "https://www.inexterpsolutions.com/blog",
     type: "website",
     images: [{ url: "/dashboard/inext hero.png", width: 1200, height: 630, alt: "iNextERP Blog" }],
   },

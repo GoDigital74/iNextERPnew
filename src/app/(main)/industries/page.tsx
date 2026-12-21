@@ -10,13 +10,13 @@ export const metadata: Metadata = {
   description:
     "iNextERP powers retail, wholesale, manufacturing, fashion & apparel businesses with industry-specific ERP, POS & inventory software.",
   alternates: {
-    canonical: "https://www.inexterp.com/industries",
+    canonical: "https://www.inexterpsolutions.com/industries",
   },
   openGraph: {
     title: "Industries We Serve | iNextERP",
     description:
       "iNextERP powers retail, wholesale, manufacturing, fashion & apparel businesses with industry-specific ERP, POS & inventory software.",
-    url: "https://www.inexterp.com/industries",
+    url: "https://www.inexterpsolutions.com/industries",
     type: "website",
     images: [{ url: "/dashboard/inext hero.png", width: 1200, height: 630, alt: "iNextERP industries we serve" }],
   },
