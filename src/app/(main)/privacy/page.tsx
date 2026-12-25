@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PrivacyPolicyClient from "./PrivacyPolicyClient";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | iNextERP",
+  title: "Privacy Policy",
   description:
     "Read the iNextERP Solution Privacy Policy to learn how we collect, use, disclose, and safeguard your personal information.",
   alternates: {

@@ -2,6 +2,7 @@ import path from "path";
 import type { NextConfig } from "next";
 
 const securityHeaders = [
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -20,11 +21,12 @@ const securityHeaders = [
 const isDev = process.env.NODE_ENV === "development";
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://assets.calendly.com https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline' https://assets.calendly.com",
   "img-src 'self' data: https://cdn.sanity.io https://images.unsplash.com https://i.pravatar.cc https://www.googletagmanager.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.sanity.io https://va.vercel-scripts.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com",
+  "connect-src 'self' https://*.sanity.io https://va.vercel-scripts.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://calendly.com",
+  "frame-src 'self' https://calendly.com https://www.calendly.com https://www.googletagmanager.com https://www.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

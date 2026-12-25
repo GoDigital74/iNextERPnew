@@ -21,7 +21,7 @@ import { Faq } from '@/components/sections/Faq';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Wholesale & Distribution ERP Software India | iNextERP",
+  title: "Wholesale & Distribution ERP Software India",
   description: "ERP software for wholesalers & distributors. Multi-tier stock visibility, dealer management, GST billing & purchase automation. Book a free demo.",
   alternates: {
     canonical: "https://www.inexterpsolutions.com/industries/wholesale-distribution-erp-software",

@@ -19,7 +19,7 @@ import { Faq } from "@/components/sections/Faq";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Apparel & Garment ERP Software | Size-Color Matrix, POS & Shopify Sync | iNextERP",
+  title: "Apparel & Garment ERP Software | Size-Color Matrix, POS & Shopify Sync",
   description: "Streamline fashion retail with iNextERP Apparel ERP. Features size-color variant matrix, omnichannel Shopify sync, style performance trends, and fast POS billing.",
   alternates: {
     canonical: "https://www.inexterpsolutions.com/industries/apparel-garment-erp-software",

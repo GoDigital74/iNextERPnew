@@ -1,3 +1,6 @@
+"use client";
+import {useSyncExternalStore} from "react";
+const subscribe = () => () => {};
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
@@ -40,6 +43,7 @@ export function TrustedLogos({
 }) {
   // Sourced entirely from the Sanity "Trusted Logos" document — nothing to
   // show until at least one Client Logo is published there.
+  const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
   const activeLogos = logos ?? [];
 
   if (activeLogos.length === 0) {
@@ -81,9 +85,9 @@ export function TrustedLogos({
           <div className="flex flex-col gap-12 md:gap-12">
             {/* Row 1 - Moving Left */}
             <div className="animate-marquee-left flex w-max">
-              {[...topRow, ...topRow].map((partner, idx) => (
+              {(hydrated ? [...topRow, ...topRow] : topRow).map((partner, idx) => (
                 <div
-                  key={`top-${partner.id}-${idx}`}
+                  aria-hidden={idx >= topRow.length} key={`top-${partner.id}-${idx}`}
                   className="group flex shrink-0 items-center justify-center px-4 sm:px-6 md:px-8 w-44 sm:w-52 md:w-60"
                 >
                   <LogoTile logo={partner} />
@@ -93,9 +97,9 @@ export function TrustedLogos({
 
             {/* Row 2 - Moving Right */}
             <div className="animate-marquee-right flex w-max">
-              {[...bottomRow, ...bottomRow].map((partner, idx) => (
+              {(hydrated ? [...bottomRow, ...bottomRow] : bottomRow).map((partner, idx) => (
                 <div
-                  key={`bottom-${partner.id}-${idx}`}
+                  aria-hidden={idx >= bottomRow.length} key={`bottom-${partner.id}-${idx}`}
                   className="group flex shrink-0 items-center justify-center px-4 sm:px-6 md:px-8 w-44 sm:w-52 md:w-60"
                 >
                   <LogoTile logo={partner} />

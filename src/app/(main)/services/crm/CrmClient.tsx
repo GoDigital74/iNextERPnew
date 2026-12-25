@@ -769,7 +769,7 @@ export default function CrmClient() {
                 Stronger Relationships.<br />Higher Conversions.
               </h2>
               <p className="text-ink-400 text-sm md:text-base mb-6 max-w-md mx-auto lg:mx-0">
-                Join 500+ businesses that trust iNextERP CRM to grow sales and build lasting customer relationships.
+                Join 100+ customers using iNextERP.
               </p>
             </div>
 
@@ -781,7 +781,7 @@ export default function CrmClient() {
                 Book an Enterprise Demo <ArrowRight className="w-4 h-4" />
               </button>
               <a
-                href="https://wa.me/919211995156"
+                href="https://wa.me/918827262031"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 bg-transparent text-ink-300 hover:text-white rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 border border-white/10 hover:bg-white/5"

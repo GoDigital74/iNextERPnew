@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("./..");
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -490,4 +490,15 @@
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Keep the headline readable during first paint, without a WebGL canvas. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > span { animation: hero-enter .45s ease-out both }
+  .hero-copy > span + span { animation-delay: .06s }
+  @keyframes hero-enter { from { translate: 0 8px } to { translate: 0 0 } }
+}
+@media (max-width: 639px) {
+  .hero-anim-drift-left, .hero-anim-drift-right, .hero-anim-sweep { display: none }
+  .hero-anim-aurora { animation: none; filter: blur(64px) }
 }

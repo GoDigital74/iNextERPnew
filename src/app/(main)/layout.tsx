@@ -10,9 +10,9 @@ export default function MainLayout({
   return (
     <>
       <Navbar />
-      <main className="flex-1 flex flex-col w-full">
+      <div className="flex-1 flex flex-col w-full">
         {children}
-      </main>
+      </div>
       <Footer />
       <WhatsAppButton />
     </>

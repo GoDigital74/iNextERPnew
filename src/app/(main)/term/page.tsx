@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import TermsClient from "./TermsClient";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions | iNextERP",
+  title: "Terms and Conditions",
   description:
     "Read the iNextERP Solution Terms and Conditions governing your access to and use of our website and services.",
   alternates: {

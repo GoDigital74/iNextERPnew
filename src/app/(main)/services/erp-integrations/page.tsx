@@ -76,7 +76,7 @@ const softwareSchema = {
 
 // --- NEXT.JS METADATA ---
 export const metadata: Metadata = {
-  title: "500+ ERP Integrations | Tally, Shopify, GST Portal & WhatsApp API | iNextERP",
+  title: "500+ ERP Integrations | Tally, Shopify, GST Portal & WhatsApp API",
   description: "Connect iNextERP with Shopify, WooCommerce, Tally Prime, Razorpay, WhatsApp API, and GSTN. Bi-directional sub-second sync with zero data loss.",
   alternates: {
     canonical: "https://www.inexterpsolutions.com/services/erp-integrations",

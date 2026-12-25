@@ -33,7 +33,7 @@ export const TIERS: Tier[] = [
   },
   {
     name: "Growth",
-    tagline: "For multi-location retail, distribution & manufacturing",
+    tagline: "For multi-location retail and distribution",
     price: "₹3,499",
     unit: "/ user / month",
     minimum: "Minimum 5 users",
@@ -60,7 +60,7 @@ export const TIERS: Tier[] = [
       "Manufacturing & HRM modules",
       "Custom integrations & API access",
       "Dedicated account manager",
-      "Custom SLA & onboarding",
+      "Custom SLA",
       "On-request data residency",
     ],
   },

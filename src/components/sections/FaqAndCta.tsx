@@ -1,4 +1,7 @@
 "use client";
+import {useState, type FormEvent} from "react";
+import {requestDemo} from "@/app/demo-request";
+import {trackSiteEvent} from "@/components/SiteTracking";
 
 import {
   Accordion,
@@ -56,8 +59,31 @@ const FAQS = [
 ];
 
 export function FaqAndCta() {
+  const [busy,setBusy] = useState(false);
+  const [result,setResult] = useState<{success:boolean;message:string}>();
+  async function submit(event:FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy || result?.success) return;
+    const form = event.currentTarget;
+    setBusy(true);
+    setResult(undefined);
+    try {
+      const response = await requestDemo(new FormData(form));
+      setResult(response);
+      if (response.success) {
+        form.reset();
+        trackSiteEvent("generate_lead");
+      }
+    } catch {
+      setResult({success:false,message:"Unable to connect. Please try again or email our sales team."});
+    } finally {setBusy(false);}
+  }
   return (
     <section className="relative w-full overflow-hidden bg-ink-50 py-20 md:py-28">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({
+        "@context":"https://schema.org","@type":"FAQPage",
+        mainEntity:FAQS.map(({question,answer})=>({"@type":"Question",name:question,acceptedAnswer:{"@type":"Answer",text:answer}}))
+      }).replace(/</g,"\\u003c")}} />
       {/* Decorative background */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -left-32 -top-20 h-96 w-96 rounded-full bg-brand-200/30 blur-[110px]" />
@@ -82,7 +108,7 @@ export function FaqAndCta() {
                   <AccordionTrigger className="py-5 text-left text-lg font-bold text-ink-900 hover:text-brand-600 hover:no-underline md:text-xl">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="pb-1 text-base leading-relaxed text-ink-500 md:text-lg">
+                  <AccordionContent keepMounted className="pb-1 text-base leading-relaxed text-ink-700 md:text-lg">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>
@@ -91,7 +117,7 @@ export function FaqAndCta() {
           </div>
 
           {/* Right Column: CTA Box */}
-          <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-brand-600 to-brand-800 p-8 text-white shadow-2xl shadow-brand-900/25 md:p-10">
+          <div id="request-demo" className="relative scroll-mt-28 overflow-hidden rounded-3xl bg-linear-to-br from-brand-700 to-brand-900 p-8 text-white shadow-2xl shadow-brand-900/25 md:p-10">
             {/* Background shapes */}
             <div className="pointer-events-none absolute -mr-32 -mt-32 right-0 top-0 h-64 w-64 rounded-full bg-white/10 blur-[80px]" />
 
@@ -104,24 +130,25 @@ export function FaqAndCta() {
                 business grow faster.
               </p>
 
-              <form className="mb-8 space-y-4">
+              <form onSubmit={submit} method="post" className="mb-8 space-y-4">
+                <input hidden tabIndex={-1} autoComplete="off" name="website" />
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Input
-                    placeholder="Full Name"
-                    className="h-11 bg-white/10 border-white/20 text-white placeholder:text-brand-100/70 focus-visible:ring-white/40"
+                    name="name" required autoComplete="name" maxLength={100} aria-label="Full Name" placeholder="Full Name"
+                    className="h-11 bg-white/10 border-white/20 text-white placeholder:text-white focus-visible:ring-white/40"
                   />
                   <Input
-                    placeholder="Mobile Number"
-                    className="h-11 bg-white/10 border-white/20 text-white placeholder:text-brand-100/70 focus-visible:ring-white/40"
+                    name="phone" required type="tel" maxLength={25} autoComplete="tel" aria-label="Mobile Number" placeholder="Mobile Number"
+                    className="h-11 bg-white/10 border-white/20 text-white placeholder:text-white focus-visible:ring-white/40"
                   />
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Input
-                    placeholder="Email Address"
-                    className="h-11 bg-white/10 border-white/20 text-white placeholder:text-brand-100/70 focus-visible:ring-white/40"
+                    name="email" type="email" required maxLength={254} autoComplete="email" aria-label="Email Address" placeholder="Email Address"
+                    className="h-11 bg-white/10 border-white/20 text-white placeholder:text-white focus-visible:ring-white/40"
                   />
-                  <Select>
-                    <SelectTrigger className="h-11 w-full bg-white/10 border-white/20 text-white data-placeholder:text-brand-100/70 focus-visible:ring-white/40">
+                  <Select name="industry" required>
+                    <SelectTrigger aria-label="Business Type" className="h-11 w-full bg-white/10 border-white/20 text-white data-placeholder:text-white focus-visible:ring-white/40">
                       <SelectValue placeholder="Business Type" />
                     </SelectTrigger>
                     <SelectContent>
@@ -138,11 +165,13 @@ export function FaqAndCta() {
                 </div>
 
                 <Button
-                  size="lg"
+                  type="submit" disabled={busy || result?.success} size="lg"
                   className="mt-2 w-full bg-white text-brand-700 hover:bg-brand-50 sm:w-auto"
                 >
-                  Book Free Demo Now <ArrowRight className="ml-2 h-4 w-4" />
+                  {busy ? "Sending…" : result?.success ? "Request sent" : "Request a free demo"} <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
+                <div role="status" className="text-sm text-white">{result?.message}</div>
+                <p className="text-sm text-white">Or email <a className="underline" href="mailto:sales@inexterpsolutions.com">sales@inexterpsolutions.com</a></p>
               </form>
             </div>
           </div>

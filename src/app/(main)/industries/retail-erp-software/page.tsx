@@ -26,7 +26,7 @@ import { Faq } from "@/components/sections/Faq";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Retail Store ERP & POS Software India | iNextERP",
+  title: "Retail Store ERP & POS Software India",
   description:
     "ERP & POS software for grocery, supermarket, bakery & multi-brand Retail industry. Offline billing, multi-store sync, GST-ready. Book a free demo.",
   alternates: {
@@ -178,7 +178,7 @@ function RetailStoreClient() {
 
           <div className="animate-in fade-in slide-in-from-bottom-6 fill-mode-both duration-700 delay-300 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
             <Link
-              href="/book-demo"
+              href="/contact"
               className="px-6 py-3 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-brand-900/30"
             >
               Book an Enterprise Demo
@@ -469,7 +469,7 @@ function RetailStoreClient() {
 
           <div className="flex justify-center">
             <Link
-              href="/book-demo"
+              href="/contact"
               className="px-8 py-4 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-sm font-bold flex items-center gap-2 transition-colors shadow-lg shadow-brand-900/20"
             >
               Book an Enterprise Demo

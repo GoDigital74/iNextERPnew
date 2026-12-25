@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useInView, type Variants } from "framer-motion";
-import CountUp from "react-countup";
+
 import {
   ArrowRight,
   LayoutDashboard,
@@ -83,14 +83,14 @@ const DEPARTMENTS = [
     icon: Calculator,
     title: "Finance & Accounting",
     desc: "Automated E-Invoicing, direct E-Way Bill generation, and instant Tally XML export.",
-    link: "/services/accounting-software",
+    link: "/services/accounts",
     image: "/products/accounting 1.webp",
   },
   {
     icon: Users,
     title: "Sales & CRM",
     desc: "Manage leads, customers, quotations and pipeline — from first contact to closed deal.",
-    link: "/services/crm-software",
+    link: "/services/crm",
     image: "/products/CRM 1 iNext.webp",
   },
   {
@@ -104,14 +104,14 @@ const DEPARTMENTS = [
     icon: Briefcase,
     title: "HR & Payroll",
     desc: "Manage employees, payroll, attendance, and statutory compliance effortlessly.",
-    link: "/services/hrm-software",
+    link: "/services/hrm",
     image: "/products/HRM iNext 1.webp",
   },
   {
     icon: Factory,
     title: "Manufacturing",
     desc: "Plan production, manage BOM, work orders, and optimize shop-floor output.",
-    link: "/services/manufacturing-software",
+    link: "/services/manufacturing",
     image: "/products/Manufacturing 1.webp",
   },
   {
@@ -125,8 +125,8 @@ const DEPARTMENTS = [
     icon: BarChart3,
     title: "Reports & Analytics",
     desc: "Custom dashboards and reports across every module, so what matters is always visible.",
-    link: "#",
-    image: "/dashboard/iNext Report 1.jpeg",
+    link: "/contact",
+    image: "/dashboard/reports.webp",
   },
   {
     icon: Plug,
@@ -641,7 +641,7 @@ export default function ERPSoftwareClient() {
                   <metric.icon className="h-5 w-5" />
                 </div>
                 <div className="text-2xl font-bold tracking-tight text-white md:text-3xl">
-                  {impactInView ? <CountUp end={metric.value} duration={2.2} /> : "0"}
+                  {metric.value}
                   {metric.suffix}
                 </div>
                 <div className="mt-1 max-w-32 text-[11px] font-medium leading-snug text-brand-100">
@@ -650,54 +650,6 @@ export default function ERPSoftwareClient() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 5. TESTIMONIAL SPOTLIGHT */}
-      <section className="bg-white py-10 md:py-10 lg:py-18">
-        <div className="section-container max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="card-surface relative overflow-hidden p-8 text-center sm:p-14"
-          >
-            <span
-              aria-hidden
-              className="pointer-events-none absolute left-1/2 top-2 -translate-x-1/2 select-none font-serif text-[130px] leading-none text-brand-100"
-            >
-              &ldquo;
-            </span>
-
-            <div className="relative mb-6 flex justify-center gap-1 text-amber-400">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="h-4.5 w-4.5 fill-current" />
-              ))}
-            </div>
-
-            <p className="relative mx-auto max-w-2xl text-lg font-semibold leading-relaxed text-ink-900 sm:text-2xl">
-              iNextERP has transformed the way we run our business. Real-time
-              data, better control and seamless operations — all in one
-              platform.
-            </p>
-
-            <div className="relative mt-8 flex flex-col items-center gap-3">
-              <div className="relative h-14 w-14 overflow-hidden rounded-full ring-4 ring-white shadow-lg">
-                <Image
-                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200"
-                  alt="Rahul Mehta"
-                  fill
-                  sizes="56px"
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <div className="text-sm font-bold text-ink-900">Rahul Mehta</div>
-                <div className="text-xs text-ink-500">CFO, Entex Industries</div>
-              </div>
-            </div>
-          </motion.div>
         </div>
       </section>
 
@@ -735,7 +687,7 @@ export default function ERPSoftwareClient() {
                   Book a Demo <ArrowRight className="h-4 w-4" />
                 </button>
                 <a
-                  href="https://wa.me/919211995156"
+                  href="https://wa.me/918827262031"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-transparent px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/10"

@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 
 const TRUST_POINTS = [
   { icon: Zap, label: "Go live in 48 hours" },
-  { icon: ShieldCheck, label: "No setup fee, cancel anytime" },
-  { icon: Sparkles, label: "Free onboarding & training" },
+  { icon: ShieldCheck, label: "Compare monthly and annual rates" },
+  { icon: Sparkles, label: "Talk to our sales team" },
 ];
 
 const containerVariants: Variants = {
@@ -62,15 +62,14 @@ export function PricingPlans() {
           </div> */}
 
           <h2 className="mt-6 text-3xl font-bold leading-[1.15] text-white md:text-5xl">
-            Pricing that scales
+            Pricing that scales{" "}
             <span className="mt-1 block bg-linear-to-r from-brand-200 via-accent-200 to-white bg-clip-text text-transparent">
               with your business.
             </span>
           </h2>
 
           <p className="mt-4 text-base leading-relaxed text-ink-300 md:text-lg">
-            Every plan is billed per user, per month. Start where you are, scale
-            up whenever you grow no renegotiation, no hidden charges.
+            Prices are shown per user per month. Confirm your billing terms with sales.
           </p>
 
           {/* Billing toggle */}
@@ -172,7 +171,7 @@ export function PricingPlans() {
                         hasNumericPrice ? "text-5xl" : "text-4xl"
                       )}
                     >
-                      {displayPrice}
+                      {displayPrice}{" "}
                     </span>
                     <span
                       className={cn(

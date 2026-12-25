@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import PricingClient from "./PricingClient";
 
 export const metadata: Metadata = {
-  title: "Pricing — iNextERP | Simple, Transparent ERP Pricing",
+  title: "ERP Pricing and Plans",
   description:
     "Transparent, per-user pricing for iNextERP. Choose a bundled plan or pay per module — Finance, Inventory, POS, Manufacturing, CRM & HRM.",
   alternates: {
     canonical: "https://www.inexterpsolutions.com/pricing",
   },
   openGraph: {
-    title: "Pricing — iNextERP | Simple, Transparent ERP Pricing",
+    title: "ERP Pricing and Plans",
     description:
       "Transparent, per-user pricing for iNextERP. Choose a bundled plan or pay per module.",
     url: "https://www.inexterpsolutions.com/pricing",

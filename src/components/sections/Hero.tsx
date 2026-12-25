@@ -1,16 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
-import nextDynamic from "next/dynamic";
+
 import { openCalendlyPopup } from "@/components/sections/CalendlyPopup";
 import { Button } from "@/components/ui/button";
-
-// Splits the ogl/WebGL renderer into its own chunk, loaded in parallel with
-// (not blocking) the rest of the Hero bundle. SSR output is unchanged since
-// the canvas only mounts client-side via useEffect either way.
-const WarpText = nextDynamic(() => import("@/components/ui/WarpText"));
 
 /* ---------- Animation variants ---------- */
 
@@ -18,8 +13,8 @@ const container: Variants = {
   hidden: {},
   show: {
     transition: {
-      staggerChildren: 0.13,
-      delayChildren: 0.15,
+      staggerChildren: 0.06,
+      delayChildren: 0,
     },
   },
 };
@@ -27,15 +22,13 @@ const container: Variants = {
 const item: Variants = {
   hidden: {
     opacity: 0,
-    y: 40,
-    filter: "blur(16px)",
+    y: 12,
   },
   show: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: {
-      duration: 1,
+      duration: 0.45,
       ease: [0.16, 1, 0.3, 1],
     },
   },
@@ -44,7 +37,6 @@ const item: Variants = {
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
 
-  const [isWideViewport, setIsWideViewport] = useState(false);
 
 
   useEffect(() => {
@@ -56,14 +48,6 @@ export function Hero() {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 640px)");
-    const update = () => setIsWideViewport(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
   }, []);
 
   return (
@@ -125,7 +109,7 @@ export function Hero() {
 
       <motion.div
         variants={container}
-        initial="hidden"
+        initial={false}
         animate="show"
         className="section-container relative z-10 flex flex-col items-center gap-7 pt-22 text-center sm:pt-24 lg:pt-24"
       >
@@ -143,72 +127,14 @@ export function Hero() {
         </motion.div>
 
         {/* Heading */}
-        <h1 className="w-full max-w-3xl text-4xl font-bold leading-[1.12] tracking-tight text-white [text-shadow:0_2px_28px_rgba(3,24,36,0.55)] sm:text-5xl xl:text-6xl">
-          <motion.span variants={item} className="relative block">
-            <WarpText
-              text="Run Your Business."
-              color="#ffffff"
-              warpStrength={0.07}
-              warpScale={1.6}
-              speed={0.5}
-              pointerInfluence={0.4}
-              pointerStrength={0.35}
-              refraction={0.016}
-              ripple
-              fontSize="clamp(2.25rem, 6vw, 3.75rem)"
-              fontWeight={700}
-              fontFamily="inherit"
-              letterSpacing="-0.025em"
-              lineHeight={1.12}
-              className="min-h-0! h-16 sm:h-20 xl:h-24"
-            />
-          </motion.span>
+        <div className="hero-copy w-full max-w-3xl text-[clamp(1.65rem,7.5vw,2.25rem)] font-bold leading-[1.12] tracking-tight text-white [text-shadow:0_2px_28px_rgba(3,24,36,0.55)] sm:text-5xl xl:text-6xl">
+          <motion.span variants={item} className="block">Run Your Business.</motion.span>
+          <motion.span variants={item} className="block text-brand-50">Smarter. Faster. Better.</motion.span>
+        </div>
 
-          <motion.span variants={item} className="relative block">
-            <WarpText
-              text="Smarter. Faster. Better."
-              color="#eaf6ff"
-              warpStrength={0.07}
-              warpScale={1.6}
-              speed={0.5}
-              pointerInfluence={0.4}
-              pointerStrength={0.35}
-              refraction={0.016}
-              ripple
-              fontSize="clamp(2.25rem, 6vw, 3.75rem)"
-              fontWeight={700}
-              fontFamily="inherit"
-              letterSpacing="-0.025em"
-              lineHeight={1.12}
-              className="min-h-0! h-16 sm:h-20 xl:h-24"
-            />
-          </motion.span>
+        <h1 className="mx-auto max-w-2xl px-2 text-center text-xl font-semibold leading-snug text-balance text-white sm:text-2xl">
+          Complete ERP, POS &amp; Inventory Software for Retail &amp; Wholesale
         </h1>
-
-        {/* Description */}
-        <motion.div variants={item} className="relative block w-full">
-          <WarpText
-            text={
-              isWideViewport
-                ? "Complete ERP solution for POS, Inventory, Billing, Accounting, CRM & more.\nBuilt for Retail, Wholesale, Distribution & Growing Businesses."
-                : "Complete ERP solution for POS,\nInventory, Billing, Accounting, CRM\n& more. Built for Retail, Wholesale,\nDistribution & Growing Businesses."
-            }
-            color="rgba(255,255,255,0.88)"
-            warpStrength={0.05}
-            warpScale={1.6}
-            speed={0.4}
-            pointerInfluence={0.35}
-            pointerStrength={0.25}
-            refraction={0.012}
-            ripple
-            fontSize="clamp(1.0625rem, 2.7vw, 1.25rem)"
-            fontWeight={400}
-            fontFamily="inherit"
-            letterSpacing="0"
-            lineHeight={1.625}
-            className="min-h-0! mx-auto h-40 max-w-3xl sm:h-24"
-          />
-        </motion.div>
 
         {/* CTA */}
         <motion.div variants={item} className="relative mt-0">
@@ -271,10 +197,10 @@ export function Hero() {
         >
           <motion.div
             initial={{
-              opacity: 0,
-              y: 110,
-              scale: 0.9,
-              rotateX: 18,
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              rotateX: 0,
             }}
             animate={{
               opacity: 1,
@@ -290,7 +216,7 @@ export function Hero() {
           >
             <div className="hero-ambient hero-anim-float relative mx-auto aspect-[3/2] w-full max-w-5xl">
               <Image
-                src="/dashboard/inext hero.png"
+                src="/dashboard/erp-dashboard.webp"
                 alt="iNextERP Dashboard and Mobile View"
                 fill
                 sizes="(min-width: 1024px) 1024px, 100vw"

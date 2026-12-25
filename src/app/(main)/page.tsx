@@ -28,9 +28,6 @@ const Integrations = dynamic(() =>
 const ModulesGrid = dynamic(() =>
   import("@/components/sections/ModulesGrid").then((m) => m.ModulesGrid)
 );
-const Testimonials = dynamic(() =>
-  import("@/components/sections/Testimonials").then((m) => m.Testimonials)
-);
 const Statistics = dynamic(() =>
   import("@/components/sections/Statistics").then((m) => m.Statistics)
 );
@@ -54,23 +51,27 @@ const RESOURCE_POSTS_QUERY = `*[_type == "post"] | order(publishedAt desc)[0...4
   slug,
   mainImage,
   category,
+  author,
   publishedAt
 }`;
 
+const title = "iNextERP: ERP, POS & GST Billing Software for India";
+const description = "Explore ERP software for retail and wholesale in India. Manage POS billing, GST invoices, inventory and accounting with iNextERP. Book a free demo.";
+const site = "https://www.inexterpsolutions.com/";
+const image = site + "dashboard/erp-dashboard.webp";
 export const metadata: Metadata = {
-  title: "iNextERP - Complete ERP, POS & Business Management Software",
-  description:
-    "Complete ERP solution for POS, Inventory, Billing, Accounting, CRM & more. Built for Retail, Wholesale, Distribution & Growing Businesses.",
-  alternates: {
-    canonical: "https://www.inexterpsolutions.com/",
-  },
-  openGraph: {
-    title: "iNextERP - Complete ERP, POS & Business Management Software",
-    description:
-      "Complete ERP solution for POS, Inventory, Billing, Accounting, CRM & more. Built for Retail, Wholesale, Distribution & Growing Businesses.",
-    url: "https://www.inexterpsolutions.com/",
-    type: "website",
-  },
+  title: {absolute: title}, description, alternates: {canonical: site},
+  openGraph: {title, description, url:site, type:"website", siteName:"iNextERP",
+    locale:"en_IN", images:[{url:image,alt:"iNextERP desktop and mobile dashboards"}]},
+  twitter: {card:"summary_large_image",title,description,images:[image]},
+};
+
+const graph = {
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"Organization","@id":site+"#organization",name:"iNextERP Solutions",url:site,logo:site+"logo.webp",email:"sales@inexterpsolutions.com"},
+    {"@type":"SoftwareApplication",name:"iNextERP",applicationCategory:"BusinessApplication",url:site+"products/erp-software",publisher:{"@id":site+"#organization"}}
+  ]
 };
 
 export default async function Home() {
@@ -84,6 +85,7 @@ export default async function Home() {
       <HomeNewTabLinks />
       <CalendlyPopup />
       <main className="flex-1 flex flex-col w-full overflow-hidden">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(graph)}} />
         <Hero />
         <TrustedLogos logos={clientLogos} showHeading={false} />
         <ProblemSection />
@@ -91,7 +93,14 @@ export default async function Home() {
         <Comparison />
         <Integrations />
         <ModulesGrid />
-        <Testimonials />
+        <section className="section-container py-12 text-center">
+          <h2 className="text-3xl font-bold text-ink-900">ERP by industry</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-ink-700">See how iNextERP connects GST billing, stock and accounts across stores, warehouses and production teams in India.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            {Object.entries({"retail":"Retail","wholesale-distribution":"Wholesale & distribution","manufacturing":"Manufacturing","apparel-garment":"Apparel & garments"}).map(([slug,label]) =>
+              <a key={slug} href={"/industries/"+slug+"-erp-software"} className="rounded-xl border border-ink-150 px-5 py-3 font-semibold text-brand-700 hover:bg-brand-50">{label} ERP</a>)}
+          </div>
+        </section>
         <Statistics />
         <Resources posts={resourcePosts} />
         <PricingPlans />

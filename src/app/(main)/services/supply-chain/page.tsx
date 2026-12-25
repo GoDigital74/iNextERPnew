@@ -56,7 +56,7 @@ export const revalidate = 300;
 
 // --- NEXT.JS METADATA ---
 export const metadata: Metadata = {
-  title: "Supply Chain Management Software for Procurement & Logistics | iNextERP",
+  title: "Supply Chain Management Software for Procurement & Logistics",
   description: "Get end-to-end visibility from purchase order to final delivery. Cut lead times, control vendor costs, and track every shipment in real time with iNextERP. Book a free demo.",
   alternates: {
     canonical: "https://www.inexterpsolutions.com/services/supply-chain",
