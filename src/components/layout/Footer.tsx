@@ -10,7 +10,14 @@ import {
   FaGooglePlay,
 } from "react-icons/fa6";
 const FOOTER_LINKS = {
-    resources: [
+  modules: [
+    {name:"POS billing",href:"/services/points-of-sale"},
+    {name:"Inventory",href:"/services/inventory-management"},
+    {name:"Accounting",href:"/services/accounts"},
+    {name:"CRM",href:"/services/crm"},
+    {name:"HR & payroll",href:"/services/hrm"},
+  ],
+  resources: [
     { name: "Blog", href: "/blog" },
     { name: "Support", href: "https://support.inexterpsolutions.in/login" },
     { name: "Pricing", href: "/pricing" },
@@ -72,9 +79,9 @@ function FooterColumn({
 }) {
   return (
     <div className="flex flex-col gap-5">
-      <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
+      <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
         {title}
-      </h4>
+      </h2>
       <ul className="flex flex-col gap-3.5">
         {links.map((link) => {
           const isExternal = link.href.startsWith("http");
@@ -111,14 +118,14 @@ export function Footer() {
 
       <div className="section-container relative py-16 lg:py-20">
         {/* Top Section: Links & Brand */}
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-7 lg:gap-8">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-8 lg:gap-5">
           {/* Brand & Contact Info */}
           <div className="flex flex-col gap-6 lg:col-span-2">
             <Link href="/" className="group flex w-fit items-center gap-2.5">
               <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-white shadow-lg shadow-black/20 ring-1 ring-white/10 transition-transform duration-300 group-hover:scale-105">
                 <Image
-                  src="/logo.webp"
-                  alt="iNextERP"
+                  src="/logo.webp" sizes="44px"
+                  alt=""
                   fill
                   className="object-contain object-center p-1"
                 />
@@ -145,9 +152,10 @@ export function Footer() {
                   <span className="pt-1.5 text-white/70 transition-colors group-hover:text-white">
                     Talk to an expert:
                     <br />
-                    8527262031 / 9211995156
+                    8527262031
                   </span>
                 </a>
+                <a className="ml-12 text-sm text-white/90" href="tel:+919211995156">9211995156</a>
               </li>
               <li>
                 <a
@@ -177,6 +185,7 @@ export function Footer() {
 
           {/* Links Columns */}
            <FooterColumn title="Resources" links={FOOTER_LINKS.resources} />
+          <FooterColumn title="Modules" links={FOOTER_LINKS.modules} />
           <FooterColumn title="Products" links={FOOTER_LINKS.products} />
           <FooterColumn title="Industries" links={FOOTER_LINKS.industries} />
          
@@ -184,9 +193,9 @@ export function Footer() {
 
           {/* Download App */}
           <div className="flex flex-col gap-5">
-            <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
+            <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-white">
               Download Our App
-            </h4>
+            </h2>
             <div className="flex flex-col gap-3">
               {APP_LINKS.map(({ icon: Icon, label, href }) => (
                 <a

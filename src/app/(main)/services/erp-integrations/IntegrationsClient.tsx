@@ -726,7 +726,7 @@ export default function IntegrationsClient() {
                   Book an Enterprise Demo <ArrowRight className="w-4 h-4" />
                 </button>
                 <a
-                  href="https://wa.me/919211995156"
+                  href="https://wa.me/918827262031"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-6 py-3.5 bg-transparent border border-white/20 hover:bg-white/10 text-white rounded-lg font-bold transition-all flex items-center justify-center gap-2 text-sm"

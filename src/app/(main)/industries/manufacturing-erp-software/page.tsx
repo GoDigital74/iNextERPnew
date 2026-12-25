@@ -26,7 +26,7 @@ import { Faq } from '@/components/sections/Faq';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Manufacturing ERP for Indian Businesses | iNextERP',
+  title: 'Manufacturing ERP for Indian Businesses',
   description: 'ERP built for manufacturers  from raw material to retail shelf. Production planning, inventory, accounting & distribution in one system.',
   alternates: {
     canonical: 'https://www.inexterpsolutions.com/industries/manufacturing-erp-software',

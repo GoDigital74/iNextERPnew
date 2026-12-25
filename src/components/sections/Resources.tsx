@@ -10,6 +10,7 @@ export type ResourcePost = {
   title: string;
   slug?: { current: string };
   mainImage?: (SanityImageSource & { asset?: unknown }) | null;
+  author?: string;
   category?: string;
   publishedAt?: string;
 };
@@ -49,7 +50,7 @@ export function Resources({ posts }: { posts: ResourcePost[] }) {
             href="/blog"
             className="hidden items-center text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 md:flex"
           >
-            View All <ArrowRight className="ml-1 h-4 w-4" />
+            View all articles <ArrowRight className="ml-1 h-4 w-4" />
           </Link>
         </div>
 
@@ -87,8 +88,8 @@ export function Resources({ posts }: { posts: ResourcePost[] }) {
                     >
                       {post.category || "Blog"}
                     </span>
-                    <span className="text-xs text-ink-400">
-                      {formatDate(post.publishedAt)}
+                    <span className="text-xs text-ink-600">
+                      {" "}{[formatDate(post.publishedAt),post.author].filter(Boolean).join(" · ")}
                     </span>
                   </div>
                   <h3 className="mb-4 line-clamp-2 font-semibold text-ink-900 transition-colors group-hover:text-brand-600">
@@ -99,7 +100,7 @@ export function Resources({ posts }: { posts: ResourcePost[] }) {
                       href={href}
                       className="inline-flex items-center text-sm font-medium text-brand-600 transition-colors group-hover:text-brand-700"
                     >
-                      Read More{" "}
+                      Read article<span className="sr-only"> about {post.title}</span>{" "}
                       <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
@@ -114,7 +115,7 @@ export function Resources({ posts }: { posts: ResourcePost[] }) {
             href="/blog"
             className="inline-flex items-center text-sm font-semibold text-brand-600"
           >
-            View All <ArrowRight className="ml-1 h-4 w-4" />
+            View all articles <ArrowRight className="ml-1 h-4 w-4" />
           </Link>
         </div>
       </div>

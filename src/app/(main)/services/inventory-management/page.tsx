@@ -56,7 +56,7 @@ export const revalidate = 300;
 
 // --- NEXT.JS METADATA ---
 export const metadata: Metadata = {
-  title: "Multi-Location Inventory Software with Sub-Second Stock Sync | iNextERP",
+  title: "Multi-Location Inventory Software with Sub-Second Stock Sync",
   description: "Stop profit leakages, eliminate dead stock, and automate batch/expiry tracking across all warehouses and retail outlets with 99.6% accuracy. Book a free demo.",
   alternates: {
     canonical: "https://www.inexterpsolutions.com/services/inventory-management",

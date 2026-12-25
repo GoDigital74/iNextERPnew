@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ContactClient from "./ContactClient";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Talk to an Expert | iNextERP",
+  title: "Contact Us | Talk to an Expert",
   description:
     "Get in touch with iNextERP. Talk to an expert about POS, inventory, accounting, CRM & more, or send us a message and we'll respond as soon as possible.",
   alternates: {

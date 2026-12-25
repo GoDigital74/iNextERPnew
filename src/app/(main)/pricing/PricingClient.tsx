@@ -14,14 +14,11 @@ import {
   Users,
   Briefcase,
   Building2,
-  Sparkles,
   ShieldCheck,
   Cloud,
-  Headset,
   FileText,
   Plug,
   BarChart3,
-  Star,
   MessageCircle,
 } from "lucide-react";
 import { openCalendlyPopup } from "@/components/sections/CalendlyPopup";
@@ -129,12 +126,7 @@ const ADDONS = [
     price: "₹1,500 / month",
     desc: "Add another company or branch entity under the same subscription.",
   },
-  {
-    icon: Sparkles,
-    name: "Priority Onboarding",
-    price: "One-time fee",
-    desc: "Guided setup, data migration and staff training to go live faster.",
-  },
+
 ];
 
 const TERMS = [
@@ -148,37 +140,11 @@ const TERMS = [
     text: "Standard subscriptions require an annual commitment; flexible terms available on Enterprise.",
   },
   {
-    icon: Headset,
-    text: "Implementation, data migration and custom integrations are billed separately as one-time fees.",
-  },
-  {
     icon: Building2,
     text: "Need something specific to your business? Custom / Enterprise pricing is available on request.",
   },
 ];
 
-const PRICING_TESTIMONIALS = [
-  {
-    quote:
-      "The per-module pricing meant we only paid for what we used on day one — and scaling up as we opened new stores never felt like a renegotiation.",
-    name: "Rahul Agarwal",
-    role: "Director, Agarwal Textiles",
-  },
-  {
-    quote:
-      "No hidden charges, no surprise invoices. What iNextERP quoted us at signup is exactly what we still pay today.",
-    name: "Kavita Joshi",
-    role: "CFO, Joshi Distributors",
-  },
-  {
-    quote:
-      "Bundling Finance, Inventory and CRM under the Growth plan worked out cheaper than the three separate tools we replaced.",
-    name: "Arjun Malhotra",
-    role: "CEO, Malhotra Retail Group",
-  },
-];
-
-// --- ANIMATION VARIANTS ---
 const heroContainer: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
@@ -514,39 +480,6 @@ export default function PricingClient() {
         </div>
       </section>
 
-      {/* 6. PRICING TESTIMONIALS */}
-      <section className="bg-white py-20 md:py-28">
-        <div className="section-container max-w-350">
-          <div className="mb-14 text-center">
-            <div className="eyebrow mx-auto mb-5 w-fit">What Customers Say</div>
-            <h2 className="text-3xl font-bold text-ink-900 md:text-4xl">Pricing That Earns Trust</h2>
-          </div>
-
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-100px" }}
-            className="grid grid-cols-1 gap-6 md:grid-cols-3"
-          >
-            {PRICING_TESTIMONIALS.map((t, i) => (
-              <motion.div key={i} variants={itemVariants} className="card-surface flex flex-col p-7">
-                <div className="mb-4 flex gap-1 text-amber-400">
-                  {Array.from({ length: 5 }).map((_, idx) => (
-                    <Star key={idx} className="h-4 w-4 fill-current" />
-                  ))}
-                </div>
-                <p className="flex-1 text-sm leading-relaxed text-ink-700">&ldquo;{t.quote}&rdquo;</p>
-                <div className="mt-6 border-t border-ink-150 pt-4">
-                  <div className="text-sm font-bold text-ink-900">{t.name}</div>
-                  <div className="text-xs text-ink-500">{t.role}</div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
       {/* 7. BOTTOM CTA */}
       <section className="bg-white pb-20 md:pb-28">
         <div className="section-container max-w-350">
@@ -575,7 +508,7 @@ export default function PricingClient() {
                   Get a Custom Quote <ArrowRight className="h-4 w-4" />
                 </button>
                 <a
-                  href="https://wa.me/919211995156"
+                  href="https://wa.me/918827262031"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-transparent px-6 py-3.5 text-sm font-bold text-white transition-all hover:bg-white/10"

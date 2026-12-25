@@ -232,15 +232,9 @@ export default function SupplyChainClient() {
 
               {/* Trust Strip */}
               <motion.div variants={heroItem} className="flex items-center gap-3 mt-4">
-                <div className="flex -space-x-2">
-                  {[1, 2, 3].map((i) => (
-                    <div key={i} className="w-8 h-8 rounded-full border-2 border-ink-950 bg-ink-700 overflow-hidden relative">
-                      <Image src={`https://i.pravatar.cc/100?img=${i + 20}`} alt="Trusted User" fill sizes="32px" className="object-cover" />
-                    </div>
-                  ))}
-                </div>
+                
                 <div className="text-[13px] text-ink-400 leading-tight">
-                  Trusted by 500+ Retailers & Manufacturers
+                  Trusted by 100+ customers
                 </div>
               </motion.div>
             </div>
@@ -589,7 +583,7 @@ export default function SupplyChainClient() {
                 Take Control of Your Supply Chain.<br /><span className="text-brand-400">From Source to Shelf.</span>
               </h2>
               <p className="text-ink-400 text-sm md:text-base mb-6 max-w-sm mx-auto lg:mx-0">
-                Join 500+ businesses that trust iNextERP to manage procurement, logistics, and vendor performance with complete confidence.
+                Join 100+ customers using iNextERP.
               </p>
             </div>
 
@@ -601,7 +595,7 @@ export default function SupplyChainClient() {
                 Book an Enterprise Demo <ArrowRight className="w-4 h-4" />
               </button>
               <a
-                href="https://wa.me/919211995156"
+                href="https://wa.me/918827262031"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 bg-transparent text-ink-300 hover:text-white rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 border border-white/10 hover:bg-white/5"

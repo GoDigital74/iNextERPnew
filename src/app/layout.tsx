@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Urbanist, Manrope } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
+import { SiteTracking } from "@/components/SiteTracking";
 import "./globals.css";
 
 // Manrope for highly readable body text
@@ -19,7 +19,7 @@ const urbanist = Urbanist({
 });
 
 const SITE_URL = "https://www.inexterpsolutions.com";
-const DEFAULT_OG_IMAGE = "/dashboard/inext hero.png";
+const DEFAULT_OG_IMAGE = "/dashboard/erp-dashboard.webp";
 
 export const metadata: Metadata = {
   alternates: {canonical: "./"},
@@ -71,11 +71,11 @@ export default function RootLayout({
       lang="en"
       className={`${manrope.variable} ${urbanist.variable} h-full antialiased`}
     >
-      <GoogleTagManager gtmId="GTM-KHGF9B2Z" />
+
       <body className="min-h-full flex flex-col font-sans bg-ink-50 selection:bg-brand-200 selection:text-brand-900">
         {children}
         <Analytics />
-        <GoogleAnalytics gaId="G-6G1FKS8TK2" />
+        <SiteTracking />
       </body>
     </html>
   );

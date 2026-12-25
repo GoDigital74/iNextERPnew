@@ -55,7 +55,7 @@ const faqSchema = {
 };
 
 export const metadata: Metadata = {
-  title: "GST Accounting Software with Automated GSTR Filing & Tally Sync | iNextERP",
+  title: "GST Accounting Software with Automated GSTR Filing & Tally Sync",
   description:
     "Automate financial accounting with iNextERP. Features automated GST (GSTR-1, 3B, 9), direct E-Invoicing & E-Way bills, multi-company books, bank reconciliation, and seamless Tally integration.",
   alternates: {

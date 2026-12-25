@@ -56,7 +56,7 @@ export const revalidate = 300;
 
 // --- NEXT.JS METADATA ---
 export const metadata: Metadata = {
-  title: "Retail POS Software with 3-Sec Billing & Offline Mode | iNextERP",
+  title: "Retail POS Software with 3-Sec Billing & Offline Mode",
   description:
     "Lightning-fast retail POS software for multi-store billing, dynamic UPI QR counters, WhatsApp e-invoicing, weighing scale sync, and hybrid offline billing.",
   alternates: {

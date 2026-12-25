@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {trackSiteEvent} from "@/components/SiteTracking";
 import Script from "next/script";
 
 export const CALENDLY_URL = "https://calendly.com/inexterpsolutionspvtltd";
@@ -56,6 +57,7 @@ export function CalendlyPopup() {
 
 export function openCalendlyPopup() {
   if (typeof window === "undefined") return;
+  trackSiteEvent("demo_click");
   if (window.Calendly) {
     window.Calendly.initPopupWidget({ url: CALENDLY_URL });
   } else {

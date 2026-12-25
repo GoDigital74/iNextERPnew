@@ -2,15 +2,15 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import CountUp from "react-countup";
+
 import { Building2, Factory, LayoutTemplate, Timer, Headset } from "lucide-react";
 
 const STATS = [
-  { icon: Building2, value: 100, suffix: "+", label: "Businesses" },
+  { icon: Building2, value: 100, suffix: "+", label: "Customers" },
   { icon: Factory, value: 10, suffix: "+", label: "Industries" },
   { icon: LayoutTemplate, value: 15, suffix: "+", label: "ERP Modules" },
   { icon: Timer, value: 99.9, suffix: "%", label: "Uptime", decimals: 1 },
-  { icon: Headset, value: 24, suffix: "/7", label: "Support" },
+  { icon: Headset, value: 24, suffix: "/7", label: "Support on Growth" },
 ];
 
 export function Statistics() {
@@ -27,10 +27,10 @@ export function Statistics() {
       <div className="section-container relative">
         <div className="flex flex-col items-center justify-between gap-10 lg:flex-row lg:gap-4">
           <div className="lg:w-1/4">
-            <h3 className="text-center text-2xl font-bold leading-tight text-white md:text-3xl lg:text-left">
+            <h2 className="text-center text-2xl font-bold leading-tight text-white md:text-3xl lg:text-left">
               Our Impact <br className="hidden lg:block" />
-              <span className="text-brand-100">In Numbers</span>
-            </h3>
+              <span className="text-white">In Numbers</span>
+            </h2>
           </div>
 
           <div className="grid w-full grid-cols-2 gap-8 md:grid-cols-3 lg:w-3/4 lg:grid-cols-5 lg:gap-4">
@@ -47,18 +47,9 @@ export function Statistics() {
                 </div>
                 <div className="flex flex-col items-center">
                   <div className="text-2xl font-bold tracking-tight text-white md:text-3xl">
-                    {isInView ? (
-                      <CountUp
-                        end={stat.value}
-                        decimals={stat.decimals || 0}
-                        duration={2.5}
-                      />
-                    ) : (
-                      "0"
-                    )}
-                    {stat.suffix}
+                    {stat.value}{stat.suffix}
                   </div>
-                  <div className="text-sm font-medium text-brand-100">
+                  <div className="text-sm font-medium text-white">
                     {stat.label}
                   </div>
                 </div>

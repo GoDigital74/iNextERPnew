@@ -55,7 +55,7 @@ const faqSchema = {
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Discrete & Process Manufacturing ERP Software with Multi-Level BOM | iNextERP",
+  title: "Discrete & Process Manufacturing ERP Software with Multi-Level BOM",
   description:
     "Streamline shop floor operations with iNextERP Manufacturing ERP. Multi-level BOM, MRP material planning, job work subcontracting, machine downtime alerts, and batch yield traceability.",
   alternates: {

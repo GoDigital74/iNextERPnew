@@ -56,7 +56,7 @@ export function Faq({
             {title}
           </h2>
           {subtitle ? (
-            <p className="mx-auto mt-4 max-w-xl text-base text-ink-500 md:text-lg">
+            <p className="mx-auto mt-4 max-w-xl text-base text-ink-700 md:text-lg">
               {subtitle}
             </p>
           ) : null}
@@ -70,14 +70,14 @@ export function Faq({
               className="card-surface card-surface-hover overflow-hidden"
             >
               <AccordionTrigger className="gap-4 px-6 py-6 text-left text-ink-900 hover:text-brand-600 hover:no-underline sm:px-8">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand-600">
+                <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand-600">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <span className="flex-1 text-lg font-semibold md:text-xl">
                   {faq.question}
                 </span>
               </AccordionTrigger>
-              <AccordionContent className="px-6 pb-6 text-base leading-relaxed text-ink-500 sm:px-8 md:text-lg">
+              <AccordionContent keepMounted className="px-6 pb-6 text-base leading-relaxed text-ink-700 sm:px-8 md:text-lg">
                 {faq.answer}
               </AccordionContent>
             </AccordionItem>

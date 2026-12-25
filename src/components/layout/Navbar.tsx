@@ -96,7 +96,7 @@ const Logo = ({ onClick }: { onClick?: () => void }) => (
     <div className="relative h-10 w-10 shrink-0 transition-transform duration-300 group-hover:scale-105 md:h-11 md:w-11">
       <Image
         src="/logo.webp"
-        alt="iNextERP"
+        alt=""
         fill
         className="object-contain object-center"
         priority

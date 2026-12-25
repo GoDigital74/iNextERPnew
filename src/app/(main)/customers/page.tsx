@@ -13,7 +13,7 @@ import {
 import { getClientLogos } from "@/lib/clientLogos";
 import { FlagshipCustomers } from "@/components/sections/FlagshipCustomers";
 import { Statistics } from "@/components/sections/Statistics";
-import { Testimonials } from "@/components/sections/Testimonials";
+
 import { Faq } from "@/components/sections/Faq";
 
 // Revalidate periodically so Trusted Logos edits in Sanity Studio show up
@@ -21,7 +21,7 @@ import { Faq } from "@/components/sections/Faq";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Our Customers | iNextERP",
+  title: "Our Customers",
   description:
     "See the retail, wholesale, distribution and manufacturing brands running their business on iNextERP — and why they trust us to power daily operations.",
   alternates: {
@@ -165,8 +165,7 @@ export default async function CustomersPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <Testimonials />
+
 
       {/* Industries served */}
       <section className="bg-ink-50 py-16 md:py-20">

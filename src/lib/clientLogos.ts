@@ -36,7 +36,7 @@ export async function getClientLogos(limit?: number): Promise<ClientLogo[]> {
       .map((logo) => ({
         id: logo._key,
         name: logo.name ?? logo.alt ?? "Client logo",
-        src: urlFor(logo).width(300).url(),
+        src: urlFor(logo).width(240).fit("max").auto("format").url(),
         width: logo.dimensions?.width ?? 300,
         height: logo.dimensions?.height ?? 150,
         segment: logo.segment,

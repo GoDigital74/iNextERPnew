@@ -21,26 +21,24 @@ const RenderIcon = ({ value }: { value: boolean | string }) => {
   if (value === true) {
     return (
       <div className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-        <Check className="h-3 w-3 stroke-[3]" />
+        <span className="sr-only">Available</span><Check aria-hidden="true" className="h-3 w-3 stroke-[3]" />
       </div>
     );
   }
   if (value === false) {
     return (
-      <div className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-ink-100 text-ink-400">
-        <X className="h-3 w-3 stroke-[2.5]" />
+      <div className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-ink-100 text-ink-700">
+        <span className="sr-only">Not available</span><X aria-hidden="true" className="h-3 w-3 stroke-[2.5]" />
       </div>
     );
   }
   if (value === "partial") {
     return (
-      <span className="text-base font-bold leading-none text-amber-500">~</span>
+      <span className="text-base font-bold leading-none text-amber-500"><span aria-hidden="true">~</span><span className="sr-only">Partial support</span></span>
     );
   }
   return null;
 };
-
-const openInNewTab = (href: string) => window.open(href, "_blank", "noopener,noreferrer");
 
 export function Comparison() {
   return (
@@ -50,7 +48,7 @@ export function Comparison() {
         <div className="mb-8 flex flex-col items-center text-center">
           <div className="eyebrow mb-4 justify-center">Why iNextERP</div>
           <h2 className="mb-3 text-2xl font-bold tracking-tight text-ink-900 md:text-4xl">
-            Why 1,000+ businesses chose{" "}
+            Why 100+ customers choose{" "}
             <span className="text-brand-500">iNextERP</span>
           </h2>
           <p className="max-w-2xl text-base text-ink-500">
@@ -68,18 +66,19 @@ export function Comparison() {
         >
           <div className="overflow-x-auto">
             <table className="w-full min-w-[600px] border-collapse text-left">
+              <caption className="sr-only">Feature comparison of iNextERP, basic software and Excel</caption>
               <thead>
                 <tr className="border-b border-ink-150 bg-ink-50/30">
-                  <th className="w-[40%] py-3 px-4 text-xs font-bold uppercase tracking-wider text-ink-500">
+                  <th scope="col" className="w-[40%] py-3 px-4 text-xs font-bold uppercase tracking-wider text-ink-500">
                     Feature
                   </th>
-                  <th className="w-[20%] bg-brand-50 py-3 px-4 text-center text-xs font-bold uppercase tracking-wider text-brand-700">
+                  <th scope="col" className="w-[20%] bg-brand-50 py-3 px-4 text-center text-xs font-bold uppercase tracking-wider text-brand-700">
                     iNextERP ✦
                   </th>
-                  <th className="w-[20%] py-3 px-4 text-center text-xs font-bold uppercase tracking-wider text-ink-500">
+                  <th scope="col" className="w-[20%] py-3 px-4 text-center text-xs font-bold uppercase tracking-wider text-ink-500">
                     Basic Billing
                   </th>
-                  <th className="w-[20%] py-3 px-4 text-center text-xs font-bold uppercase tracking-wider text-ink-500">
+                  <th scope="col" className="w-[20%] py-3 px-4 text-center text-xs font-bold uppercase tracking-wider text-ink-500">
                     Excel / Tally
                   </th>
                 </tr>
@@ -88,20 +87,11 @@ export function Comparison() {
                 {COMPARISON_DATA.map((row, idx) => (
                   <tr
                     key={idx}
-                    role="link"
-                    tabIndex={0}
-                    onClick={() => openInNewTab(row.href)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        openInNewTab(row.href);
-                      }
-                    }}
-                    className="cursor-pointer transition-colors hover:bg-brand-50 focus-visible:bg-brand-50 focus-visible:outline-none"
+                    className="hover:bg-brand-50"
                   >
-                    <td className="py-2.5 px-4 text-sm font-medium text-ink-800">
-                      {row.feature}
-                    </td>
+                    <th scope="row" className="py-2.5 px-4 text-sm font-medium text-ink-800">
+                      <a className="hover:underline" href={row.href}>{row.feature}</a>
+                    </th>
 
                     {/* iNextERP Column */}
                     <td className="border-x border-ink-100 bg-brand-50/40 py-2.5 px-4 text-center">
@@ -138,8 +128,8 @@ export function Comparison() {
 
         {/* Footer CTA & Legend */}
         <div className="mt-8 flex flex-col items-center justify-center gap-5 md:flex-row md:justify-between">
-          <div className="text-xs font-medium text-ink-400 md:order-2">
-            <span className="mr-1 align-middle text-base font-bold leading-none text-amber-500">~</span>
+          <div className="text-xs font-medium text-ink-700 md:order-2">
+            <span className="mr-1 align-middle text-base font-bold leading-none text-amber-500"><span aria-hidden="true">~</span><span className="sr-only">Partial support</span></span>
             = Partial limit
             <span className="mx-2">•</span>
             <span className="mr-1 font-bold text-ink-500">X</span>
@@ -148,7 +138,7 @@ export function Comparison() {
           
           <button
             onClick={openCalendlyPopup}
-            className="group inline-flex items-center gap-2 rounded-lg bg-brand-500 px-6 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(24,129,196,0.4)] transition-all hover:bg-brand-600 hover:-translate-y-0.5 md:order-1"
+            className="group inline-flex items-center gap-2 rounded-lg bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(24,129,196,0.4)] transition-all hover:bg-brand-600 hover:-translate-y-0.5 md:order-1"
           >
             Switch to iNextERP in 48 hours
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

@@ -65,18 +65,6 @@ export default function BlogClient({
         <div className="hero-ambient hero-anim-drift-left absolute bottom-0 left-[8%] h-[42%] w-[38%] rounded-full bg-brand-600/25 blur-[130px]" />
         <div className="hero-ambient hero-anim-drift-right absolute bottom-0 right-[6%] h-[38%] w-[34%] rounded-full bg-accent-600/20 blur-[130px]" />
 
-        {/* Admin link, top right corner */}
-        <div className="absolute top-6 right-6 md:top-8 md:right-12 z-20">
-          <a
-            href="/studio"
-            className="text-xs font-semibold text-white/60 hover:text-white transition-colors"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Admin
-          </a>
-        </div>
-
         <div className="section-container relative z-10">
           {/* Breadcrumb */}
           <div className="mb-8 flex items-center justify-center gap-2 text-sm font-medium text-ink-400">
@@ -230,7 +218,7 @@ export default function BlogClient({
 
                     {/* Excerpt */}
                     <p className="text-sm text-ink-500 leading-relaxed mb-8 line-clamp-3 flex-1">
-                      {post.excerpt || "Click to read more about this topic..."}
+                      {post.excerpt}
                     </p>
 
                     {/* Footer Row */}

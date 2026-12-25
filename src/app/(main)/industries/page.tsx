@@ -6,7 +6,7 @@ import IndustriesClient from "./IndustriesClient";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Industries We Serve | iNextERP",
+  title: "Industries We Serve",
   description:
     "iNextERP powers retail, wholesale, manufacturing, fashion & apparel businesses with industry-specific ERP, POS & inventory software.",
   alternates: {
